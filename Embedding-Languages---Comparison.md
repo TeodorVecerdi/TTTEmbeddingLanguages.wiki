@@ -11,7 +11,7 @@ The most commonly used programming language for embedding into other programming
 Embedded languages usually differ in terms of performance and memory usage when interoperating with the host language.   
 This report covers the main differences between Lua and Python when embedded in C# by comparing their memory usage and performance (time) when reading/writing data to and from the embedded language, and function calls.
 
-The prototype uses the [NLua](https://www.nuget.org/packages/NLua/) library to embed Lua, and the [Python.NET](https://www.nuget.org/packages/pythonnet/) library to embed Python. The code used for gathering the measurements can be found [here](https://github.com/TeodorVecerdi/TTTEmbeddingLanguages/tree/main/EmbeddingLanguages/Measurements).
+The prototype uses the [NLua](https://www.nuget.org/packages/NLua/) library to embed Lua, and the [Python.NET](https://www.nuget.org/packages/pythonnet/) library to embed Python. The code used for gathering the measurements can be found [here](https://github.com/TeodorVecerdi/TTTEmbeddingLanguages/tree/main/EmbeddingLanguages/Measurements), and the raw data as well as other measurements and graphs not presented in the following report, can be found [here](https://github.com/TeodorVecerdi/TTTEmbeddingLanguages/tree/main/measurements).
 
 **Evaluation Proposal:** Embed Lua and Python in C# (.NET 5) and compare their memory usage, performance, versatility and difficulty of embedding.
 
