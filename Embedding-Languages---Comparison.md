@@ -1,4 +1,8 @@
-# Embedding Languages - Comparison
+<div align="center">
+<h1>Embedding Languages - Comparison</h1>
+<img width="100%" src="https://i.imgur.com/BK0buF0.png" alt="Title image"/>
+</div>
+
 ## Brief Description
 Embedding programming languages is a process in which a host programming language (commonly a compiled language) runs, and embeds, another programming language (commonly an interpreted language) usually with the purpose of abstracting away application specific code from the rest of the codebase. The embedded language does not have to necessarily be interpreted, as it can be seen in the game engine Unity3D which embeds C#, a compiled language, for its game scripting.
 
