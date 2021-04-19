@@ -100,3 +100,17 @@ scope.Exec("print('Hello, World!')");
 ```
 
 When it comes to versastility, and interoperability with C#/.NET, both libraries allow you to do similar things: you can read, parse, and execute code from files directly, you can import assemblies into Lua/Python, reference C# types, and from C# reference Lua/Python types. During my testing I haven't really found something that one library can do that the other cannot. One **subjective** difference I found between the two languages themselves in terms of versatility is that Python allows for easy inheritance and OOP, and, since [Python 3.5](https://www.python.org/dev/peps/pep-0484/), type hinting and safety.
+
+## Time and Space complexity
+### **PythonNet and NLua**
+Looking at the source code of both libraries, and how they implement the Get/Set methods for interacting with the interpreter/embedded language, it seems both set objects and get objects from the state in constant time `O(1)`, with a constant space complexity.  
+There are a few exceptions though: 
+
+1\. Python - PythonNET converts each object to/from a PyObject (by wrapping it in a pointer). This conversion process is usually done in `O(1)` with the exception of lists, or other IEnumerables where it happens in linear time `O(N)` where `N` is the count of items in the list. PythonNET creates a PyList object and for each object in the original list, it converts it to a PyObject and appends it to the PyList. Otherwise it gets a handle to the original object and wraps it in a PyObject. Similarly, when processing lists, PythonNet does it with linear space complexity.
+
+2\. Lua - NLua also has an exception where getting and setting a value is done in `O(N)` instead of constant time where `N` is the 'depth' of the object you're trying to access. To get or set objects using NLua you typically do something like this: `lua["path.to.your.object"] = value`. It then splits your key/object index into an array of paths `["path", "to", "your", "object"]` and accesses each object in the path until it gets to the last one, where it sets it to a value, or returns it. When it comes to space complexity, it seems that only getting an item requires a linear space complexity, calling the `GetObject` on every string in the path. Setting an object, besides manipulating the stack on every string in the path, only calls `SetObject` once, at the end of the path.
+
+### **My measurement setup**
+All of my measurements were done with time complexity of `O(S * A)` where `S` is the number of samples I measure, and `A` is the number of actions each sample did. For example, measuring the average performance of writing one million integers, over 256 samples had a time complexity of `O(256 * 1 million)`. Processing the results was done either in constant time `O(1)` for memory  usage measurements where I only took one sample, or in `O(S)` for performance measurements where after getting all the samples I processed them into a minimum, maximum and average.
+
+In terms of space complexity, measurements are done with a space complexity of `O(S)` where `S` is the number of samples measured.
